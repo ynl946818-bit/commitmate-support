@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommitMate Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #090909;
+    --accent: #C8FF00;
+    --text: #e0e0e0;
+    --text-dim: #888;
+    --card-bg: #111111;
+    --border: #1a1a1a;
+  }
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .grain {
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+  .container {
+    position: relative; z-index: 1;
+    max-width: 640px; margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+  .logo-mark {
+    display: inline-flex; align-items: center;
+    gap: 10px; margin-bottom: 48px;
+  }
+  .logo-mark .dot {
+    width: 10px; height: 10px;
+    background: var(--accent); border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .logo-mark span {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700; color: #fff;
+    margin-bottom: 12px; line-height: 1.2;
+  }
+  h1 .accent { color: var(--accent); }
+  .subtitle {
+    color: var(--text-dim); font-size: 0.85rem;
+    margin-bottom: 56px; letter-spacing: 0.02em;
+  }
+  .section { margin-bottom: 48px; }
+  .section-label {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--accent);
+    margin-bottom: 20px; display: flex;
+    align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #2a2a2a; }
+  .card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 1rem; color: #fff; margin-bottom: 8px;
+  }
+  .card p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.7; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    margin-top: 10px; transition: opacity 0.2s;
+  }
+  .contact-link:hover { opacity: 0.8; }
+  .contact-link svg { width: 14px; height: 14px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .faq-item:first-child { padding-top: 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.9rem; color: #fff; margin-bottom: 8px;
+  }
+  .faq-a { font-size: 0.82rem; color: var(--text-dim); }
+  .footer {
+    margin-top: 80px; padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center; color: var(--text-dim);
+    font-size: 0.72rem; letter-spacing: 0.03em;
+  }
+  @media (max-width: 480px) { .container { padding: 48px 20px 80px; } }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="container">
+    <div class="logo-mark">
+      <div class="dot"></div>
+      <span>CommitMate</span>
+    </div>
+    <h1>Support<span class="accent">.</span></h1>
+    <p class="subtitle">We're here to help you stay locked in.</p>
+
+    <div class="section">
+      <div class="section-label">Contact Us</div>
+      <div class="card">
+        <h3>Get in Touch</h3>
+        <p>Having an issue with CommitMate or have a question? Reach out and we'll get back to you as soon as possible.</p>
+        <a id="contact-email" class="contact-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+          <span id="email-display"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">FAQ</div>
+      <div class="card" style="padding: 8px 28px;">
+        <div class="faq-item">
+          <div class="faq-q">What is CommitMate?</div>
+          <div class="faq-a">CommitMate is a social accountability app for college students. Add friends, set daily commitments, and build streaks together. Your friends see your progress — that's the motivation.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do streaks work?</div>
+          <div class="faq-a">Complete your daily commitment to keep your streak alive. Miss a day and it resets. Your streak is visible to your friends, so there's real social motivation to stay consistent.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is CommitMate free?</div>
+          <div class="faq-a">Yes — CommitMate is free to use. Optional premium features like streak insurance and expanded friend limits are available for users who want more.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I add friends?</div>
+          <div class="faq-a">Search by username or share your invite link. Once you both accept, you'll see each other's commitments and streaks in your feed.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I delete my account?</div>
+          <div class="faq-a">Go to Settings, then Account, then Delete Account. Your data will be permanently removed. You can also email us at <span class="cm-email"></span> for assistance.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">My app is crashing or something isn't working.</div>
+          <div class="faq-a">Try force-closing the app and reopening it, or updating to the latest version. If the issue persists, email us with your device model and a description of the problem.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Privacy & Data</div>
+      <div class="card">
+        <h3>Your Data</h3>
+        <p>We only collect what's necessary to make the app work — your commitments, streaks, and friend connections. We don't sell your data. To request data deletion, email us at <span class="cm-email"></span>.</p>
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2026 CommitMate. All rights reserved.</div>
+  </div>
+
+  <script>
+    (function() {
+      var p = ['commitmate3', 'gmail', 'com'];
+      var addr = p[0] + '@' + p[1] + '.' + p[2];
+      var el = document.getElementById('contact-email');
+      el.href = 'mai' + 'lto:' + addr;
+      document.getElementById('email-display').textContent = addr;
+      var inlines = document.querySelectorAll('.cm-email');
+      for (var i = 0; i < inlines.length; i++) { inlines[i].textContent = addr; }
+    })();
+  </script>
+</body>
+</html>
